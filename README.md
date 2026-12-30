@@ -48,8 +48,8 @@ The following settings are required to connect to the API.
 | ClientID | The consumer clientid. This will be provided by HR2Day | Yes |
 | ClientSecret | The consumer clientsecret. This will be provided by HR2Day | Yes |
 | BaseUrl | The URL to connect to the API | Yes |
-| WG_Employees | The name of the 'werkgever' or 'employer' for the employees in HR2Day | Yes |
-| WG_Deparments | The name of the 'werkgever' or 'employer' for the departments in HR2Day | Yes |
+| WG_Employees | The name of the 'werkgever' or 'employer' for the employees in HR2Day. Separate multiple employers with a comma, e.g. 'Employer A,Employer B'. A name that contains a comma is split. | Yes |
+| WG_Deparments | The name of the 'werkgever' or 'employer' for the departments in HR2Day. Separate multiple employers with a comma, e.g. 'Employer A,Employer B'. A name that contains a comma is split. | Yes |
 | Enable TLS1.2 | Enables TLS 1.2 | No |
 | YearRange | The range of years in single digits e.g. 5, that determines the range for which the contract/workRelations [arbeidsrelaties] are retuned | No |
 

@@ -109,7 +109,7 @@ function Get-HR2DayEmployeeData {
         else {
             Write-Verbose 'Combining Employee and Arbeidsrelaties data'
 
-            $arbeidsRelatieData = $arbeidsRelatieData | where-object { -not([String]::IsNullOrEmpty($_.hr2d__Employee__c)) } | Sort-Object id -Unique
+            $arbeidsRelatieData = @($arbeidsRelatieData | where-object { -not([String]::IsNullOrEmpty($_.hr2d__Employee__c)) } | Sort-Object id -Unique)
 
             $contractDelegate = [Func[object, object]] {
                 param ($contract) $contract.hr2d__Employee__c
@@ -153,8 +153,10 @@ function Get-HR2DayEmployeeData {
             Write-Verbose "Could not retrieve HR2Day employees. Error: $errorMessage"
         }
         else {
-            Write-Verbose "Could not retrieve HR2Day employees. Error: $($ex.Exception.Message)"
+            $errorMessage = $ex.Exception.Message
+            Write-Verbose "Could not retrieve HR2Day employees. Error: $errorMessage"
         }
+        throw "Could not retrieve HR2Day employees. Error: $errorMessage"
     }
 }
 #endregion functions

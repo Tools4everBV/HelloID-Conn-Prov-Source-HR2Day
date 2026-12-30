@@ -42,7 +42,7 @@ function Get-HR2DayDepartmentData {
             client_id     = $ClientID
             client_secret = $clientSecret
         }
-        $accessToken = Invoke-RestMethod -Uri "$($BaseUrl)/services/oauth2/token" -Method Post -form $splatParams
+        $accessToken = Invoke-RestMethod -Uri "$($BaseUrl)/services/oauth2/token" -Method Post -Body $splatParams
 
 
         Write-Verbose 'Adding Authorization headers'
@@ -100,11 +100,13 @@ function Get-HR2DayDepartmentData {
         $ex = $PSItem
         if ( $($ex.Exception.GetType().FullName -eq 'Microsoft.PowerShell.Commands.HttpResponseException') -or $($ex.Exception.GetType().FullName -eq 'System.Net.WebException')) {
             $errorMessage = Resolve-HTTPError -Error $ex
-            Write-Verbose "Could not retrieve HR2Day employees. Error: $errorMessage"
+            Write-Verbose "Could not retrieve HR2Day departments. Error: $errorMessage"
         }
         else {
-            Write-Verbose "Could not retrieve HR2Day employees. Error: $($ex.Exception.Message)"
+            $errorMessage = $ex.Exception.Message
+            Write-Verbose "Could not retrieve HR2Day departments. Error: $errorMessage"
         }
+        throw "Could not retrieve HR2Day departments. Error: $errorMessage"
     }
 }
 #Endregion Functions

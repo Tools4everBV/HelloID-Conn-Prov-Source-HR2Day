@@ -36,7 +36,7 @@
     "defaultValue": "",
     "templateOptions": {
       "label": "WG_Employees",
-      "description": "The name of the 'werkgever' or 'employer' for the employees.",
+      "description": "The name of the 'werkgever' or 'employer' for the employees. Separate multiple employers with a comma, e.g. 'Employer A,Employer B'. A name that contains a comma is split.",
       "required": true
     }
   },
@@ -46,7 +46,7 @@
     "defaultValue": "",
     "templateOptions": {
       "label": "WG_Departments",
-      "description": "The name of the 'werkgever' or 'employer' for the deparments and functions.",
+      "description": "The name of the 'werkgever' or 'employer' for the deparments and functions. Separate multiple employers with a comma, e.g. 'Employer A,Employer B'. A name that contains a comma is split.",
       "required": true
     }
   },

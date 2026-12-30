@@ -66,9 +66,9 @@ Enabling TLS 1.2 is not necessary when running the connector in the cloud
 
 #### Pagination
 
-Since the API does not support paging, we have to do our own paging. This is achieved by retrieving the arbeidsRelatieData in small yearly batches. If you provide a YearRange of 5 from the configuration, 5 consecutive API calls will be made. If the current year is 2021, the first batch contains data from _[20160101 - 20170101]_. And so on.
+Since the API does not support paging, we have to do our own paging. This is achieved by retrieving the arbeidsRelatieData in small yearly batches. If you provide a YearRange of 5 from the configuration, one API call per year is made. If the current year is 2021, the first batch contains data from _[20160101 - 20170101]_. And so on.
 
-The last call in the do/until loop contains the data from _[20200101 - 20210101]_. We then have to make one additional call outside the loop to get the data from _[20210101 - Now]_ where __[Now]__ at this moment, is set to the last day of the current year.
+The last two calls in the do/until loop contain the current and the next year: _[20210101 - 20230101]_, so contracts one year in the future are retrieved as well. This results in 7 calls for a YearRange of 5.
 
 ### Contents
 

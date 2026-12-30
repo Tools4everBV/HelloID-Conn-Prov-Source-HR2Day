@@ -1,7 +1,7 @@
 #####################################################
 # HelloID-Conn-Prov-Source-HR2Day-Persons
 #
-# Version: 2.0.0
+# Version: 2.1.0
 #####################################################
 $VerbosePreference = "Continue"
 
@@ -74,12 +74,9 @@ function Get-HR2DayEmployeeData {
             #
             # Since the API does not support paging, we have to do our own paging.
             # This is achieved by retrieving the arbeidsRelatieData in small yearly batches.
-            # If you provide a YearRange of 5 from the configuration, 5 consecutive API calls will be made.
+            # If you provide a YearRange of 5 from the configuration, 7 consecutive API calls will be made.
             # If the current year is 2021, the first batch contains data from [20160101 - 20170101]. And so on.
-            # The last call in the do/until loop contains the data from [20200101 - 20210101].
-            #
-            # We then have to make one additional call outside the loop to get the data from [20210101 - Now]
-            # where [Now] at this moment is set to; 20211231.
+            # The last two calls in the do/until loop contain the current and the next year: [20210101 - 20230101].
             ############################################################################################################
             do {
                 $endRange--
@@ -90,9 +87,9 @@ function Get-HR2DayEmployeeData {
                 $splatParams['Endpoint'] = "arbeidsrelatie?wg=$WG_Employees&dateFrom=$startDate&dateTo=$endDate"
                 Write-Verbose -Verbose $splatParams['Endpoint']
                 $arbeidsRelatieData = Invoke-HR2DayRestMethod @splatParams
-                $resultArray.AddRange($arbeidsRelatieData) | Out-Null
+                $resultArray.AddRange(@($arbeidsRelatieData)) | Out-Null
                 $startRange--
-            } until ($startRange -eq -1)
+            } until ($startRange -eq -2) # changed from -1 to -2 to retrieve 1 more year in the future.
 
             $arbeidsRelatieData = $resultArray
             # $startDate = "$($currentYear.ToString("yyyy"))0101"
